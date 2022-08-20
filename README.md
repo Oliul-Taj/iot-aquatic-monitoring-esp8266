@@ -26,6 +26,17 @@ docs/pcb.pdf                       PCB layout
 
 ![PCB design](images/pcb-design.jpg)
 
+## Build photos and dashboard
+| Assembled board | Etched PCB (bottom) |
+|---|---|
+| ![](images/board-assembled.jpg) | ![](images/pcb-etched.jpg) |
+
+| PCB layout with board size | Blynk 2.0 dashboard |
+|---|---|
+| ![](images/pcb-layout-clean.jpg) | ![](images/blynk-dashboard.jpg) |
+
+![ESP8266 NodeMCU pinout](images/esp8266-pinout.jpg)
+
 ## Running it
 1. Install Blynk, OneWire and DallasTemperature in the Arduino IDE.
 2. Put your own Blynk template ID, auth token and Wi-Fi name and password in the sketch (they are blank here).
