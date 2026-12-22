@@ -1,43 +1,58 @@
 # IoT Aquatic Life Monitoring (ESP8266)
 
-A follow-up to my [automated aquarium](https://github.com/Oliul-Taj/automated-aquarium-system) project. Testing pond or tank water usually means taking samples to a lab, which is slow. This system measures temperature, pH and total dissolved solids (TDS) continuously and sends them to a Blynk 2.0 dashboard so the readings can be checked from a phone. It was my ETE 3200 project at RUET, written up as "IoT Based Smart Monitoring System to Examine Aquatic Life".
+![MCU](https://img.shields.io/badge/MCU-ESP8266%20NodeMCU-E7352C)
+![IoT](https://img.shields.io/badge/Dashboard-Blynk%202.0-23C48E)
+![Course](https://img.shields.io/badge/RUET-ETE%203200%20(2022)-0a66c2)
 
-Built in 2021–2022, report submitted in August 2022.
+A follow-up to my [automated aquarium](https://github.com/Oliul-Taj/automated-aquarium-system) project. Manual lab testing of pond or tank water is slow, so this system continuously measures temperature, pH, and total dissolved solids (TDS) and streams live readings to a Blynk 2.0 mobile dashboard. Built for ETE 3200 at RUET (*"IoT Based Smart Monitoring System to Examine Aquatic Life"*).
 
-![PCB layout](images/pcb-layout.jpg)
+Built in 2021–2022; report submitted in August 2022.
+
+<p align="center">
+  <img src="images/pcb-layout.jpg" width="720" alt="ESP8266 water-quality monitor PCB layout">
+</p>
 
 ## What it measures
 | Sensor | Pin | Notes |
 |---|---|---|
-| DS18B20 temperature probe | D5 (1-Wire) | waterproof version |
+| DS18B20 temperature probe | D5 (1-Wire) | Waterproof probe |
 | pH module + probe | A0 | 10-sample average, calibration offset in code |
-| Gravity TDS sensor | A1 | converted to ppm in code |
+| Gravity TDS sensor | A1 | Converted to ppm in code |
 
-Readings go to Blynk 2.0 virtual pins through an ESP8266. I used an agile, sprint-style plan for the build and kept the PCB single-sided so it could be etched at home.
-
-## Repo layout
-```
-firmware/acqua_esp8266/            main sketch: temperature + pH + TDS
-firmware/taj_1/                    earlier version
-firmware/TDS_sensor_with_Blynk2.0/ TDS sensor test with Blynk 2.0
-docs/ETE3200-project-report.pdf    full project report
-docs/pcb.pdf                       PCB layout
-```
-
-![PCB design](images/pcb-design.jpg)
+Readings are pushed to Blynk 2.0 virtual pins over Wi-Fi via an ESP8266. The build followed an agile sprint plan and used a single-sided PCB layout suitable for home etching.
 
 ## Build photos and dashboard
 | Assembled board | Etched PCB (bottom) |
 |---|---|
 | ![](images/board-assembled.jpg) | ![](images/pcb-etched.jpg) |
 
-| PCB layout with board size | Blynk 2.0 dashboard |
+| PCB layout with dimensions | Blynk 2.0 dashboard |
 |---|---|
 | ![](images/pcb-layout-clean.jpg) | ![](images/blynk-dashboard.jpg) |
 
-![ESP8266 NodeMCU pinout](images/esp8266-pinout.jpg)
+| PCB design | ESP8266 NodeMCU pinout |
+|---|---|
+| ![](images/pcb-design.jpg) | ![](images/esp8266-pinout.jpg) |
 
 ## Running it
-1. Install Blynk, OneWire and DallasTemperature in the Arduino IDE.
-2. Put your own Blynk template ID, auth token and Wi-Fi name and password in the sketch (they are blank here).
-3. Flash and open the Blynk dashboard.
+1. Install the **Blynk**, **OneWire**, and **DallasTemperature** libraries in the Arduino IDE.
+2. Add your own Blynk template ID, auth token, and Wi-Fi credentials in the sketch (left blank in this repo).
+3. Flash to the ESP8266 NodeMCU and open the Blynk 2.0 dashboard.
+
+## Documentation
+- [ETE 3200 project report (PDF)](docs/ETE3200-project-report.pdf)
+- [PCB layout (PDF)](docs/pcb.pdf)
+
+## Repository structure
+```text
+├── docs/
+│   ├── ETE3200-project-report.pdf
+│   └── pcb.pdf
+├── firmware/
+│   ├── acqua_esp8266/           # Main sketch: temperature + pH + TDS
+│   ├── taj_1/                   # Earlier version
+│   └── TDS_sensor_with_Blynk2.0/# TDS sensor test sketch
+├── images/                      # PCB layouts, etched/assembled boards, Blynk dashboard, pinout
+├── LICENSE
+└── README.md
+```
