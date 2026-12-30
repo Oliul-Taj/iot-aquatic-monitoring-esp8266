@@ -19,7 +19,7 @@
   
   // You should get Auth Token in the Blynk App.
   // Go to the Project Settings (nut icon).
-  //char auth[] = "YOUR_BLYNK_AUTH_TOKEN";
+  char auth[] = "YOUR_BLYNK_AUTH_TOKEN";
   #define BLYNK_TEMPLATE_ID "YOUR_TEMPLATE_ID"
   #define BLYNK_DEVICE_NAME "Taj aqua monitor"
 
@@ -84,7 +84,8 @@
     float temp =  sensors.getTempCByIndex(0);
   
     Blynk.run();
-      Blynk.virtualWrite(V1, pH);
-      Blynk.virtualWrite(V2, TDS);
-      Blynk.virtualWrite(v3, temperature); 
+      Blynk.virtualWrite(V1, ph_val);
+      // TDS is not read in this earlier sketch; this line used an undefined variable.
+      // Blynk.virtualWrite(V2, tds_value);
+      Blynk.virtualWrite(V3, temp); 
   }
