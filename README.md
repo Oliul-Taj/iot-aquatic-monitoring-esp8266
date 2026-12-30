@@ -12,6 +12,12 @@ Built in 2021–2022; report submitted in August 2022.
   <img src="images/pcb-layout.jpg" width="720" alt="ESP8266 water-quality monitor PCB layout">
 </p>
 
+## Status and comparison
+
+- **Status:** Completed hardware and firmware prototype (ETE 3200, 2022); not deployed as a public service.
+- **Collaboration:** Collaboration is invited — open an issue or pull request, or reach out via my [GitHub profile](https://github.com/Oliul-Taj).
+- **Comparison:** Compared to [reef-pi](https://reef-pi.github.io/) and modular probe kits from [Atlas Scientific](https://atlas-scientific.com/), this system consolidates temperature, pH, and TDS sensing onto a single NodeMCU ESP8266 streaming to Blynk 2.0, removing the separate Arduino Uno used in [automated-aquarium-system](https://github.com/Oliul-Taj/automated-aquarium-system).
+
 ## What it measures
 | Sensor | Pin | Notes |
 |---|---|---|
